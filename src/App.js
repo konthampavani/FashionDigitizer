@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import './App.css';
 
-const GPT_MODEL = 'gpt-4.1-mini';
-const IMAGE_MODEL = 'dall-e-3';
+// Backend base URL:
+// - In development, defaults to localhost:3001.
+// - In production, set REACT_APP_API_BASE (e.g. "https://your-backend.com").
+const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:3001';
 
 function App() {
-  const [apiKey, setApiKey] = useState('');
   const [imageFile, setImageFile] = useState(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState('');
   const [imageDataUrl, setImageDataUrl] = useState('');
@@ -13,7 +14,6 @@ function App() {
   const [detecting, setDetecting] = useState(false);
   const [error, setError] = useState('');
 
-  const apiKeySet = useMemo(() => apiKey.trim().length > 0, [apiKey]);
   const hasImage = useMemo(() => !!imageFile && !!imageDataUrl, [imageFile, imageDataUrl]);
 
   useEffect(() => {
@@ -60,117 +60,8 @@ function App() {
     setError('');
   }, []);
 
-  const callOpenAI = useCallback(
-    async (path, body) => {
-      const response = await fetch(`https://api.openai.com/v1/${path}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey.trim()}`,
-        },
-        body: JSON.stringify(body),
-      });
-
-      if (!response.ok) {
-        let message = `OpenAI request failed (${response.status})`;
-        try {
-          const data = await response.json();
-          if (data?.error?.message) {
-            message = data.error.message;
-          }
-        } catch {
-          // ignore
-        }
-        throw new Error(message);
-      }
-
-      return response.json();
-    },
-    [apiKey]
-  );
-
-  const detectItems = useCallback(async () => {
-    if (!apiKeySet || !hasImage || detecting) return;
-
-    setError('');
-    setDetecting(true);
-    setItems([]);
-
-    try {
-      const systemPrompt =
-        'You are a fashion digitizer. Given a photo of a person wearing clothes and accessories, ' +
-        'you must identify each distinct wearable product and return a clean JSON list. ' +
-        'Each product represents something that could be sold separately on an ecommerce site. ' +
-        'For each item, provide: "id" (short slug), "label" (human readable name), "category" ' +
-        '(one of: "top", "bottom", "dress", "outerwear", "shoes", "bag", "jewellery", "accessory", "other"), ' +
-        '"color" (concise like "black", "off‑white", "navy blue"), and "description" (short styling note). ' +
-        'Respond ONLY with valid JSON of the form {"items":[...]} and no additional text.';
-
-      const userText =
-        'Detect every distinct fashion item (clothing, shoes, jewellery, bags, accessories) worn in this photo. ' +
-        'Do not include body parts or background. Keep items granular but not microscopic (e.g. do not list each button).';
-
-      const visionBody = {
-        model: GPT_MODEL,
-        response_format: { type: 'json_object' },
-        messages: [
-          {
-            role: 'system',
-            content: systemPrompt,
-          },
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: userText },
-              {
-                type: 'image_url',
-                image_url: {
-                  url: imageDataUrl,
-                },
-              },
-            ],
-          },
-        ],
-      };
-
-      const data = await callOpenAI('chat/completions', visionBody);
-      const content = data?.choices?.[0]?.message?.content ?? '';
-
-      let parsed;
-      try {
-        parsed = JSON.parse(content);
-      } catch {
-        throw new Error('Could not parse AI response. Try again with a clearer photo.');
-      }
-
-      const rawItems = Array.isArray(parsed?.items) ? parsed.items : [];
-      if (!rawItems.length) {
-        throw new Error('No wearable items detected in this photo.');
-      }
-
-      const normalized = rawItems.map((item, index) => ({
-        id: item.id || `item-${index + 1}`,
-        label: item.label || 'Unnamed item',
-        category: item.category || 'other',
-        color: item.color || 'unspecified',
-        description: item.description || '',
-        imageUrl: null,
-        generating: false,
-        error: '',
-      }));
-
-      setItems(normalized);
-    } catch (e) {
-      setError(e.message || 'Something went wrong while analyzing the photo.');
-    } finally {
-      setDetecting(false);
-    }
-  }, [apiKeySet, hasImage, detecting, imageDataUrl, callOpenAI]);
-
   const generateImageForItem = useCallback(
     async (targetId) => {
-      if (!apiKeySet) return;
-
       setItems((prev) =>
         prev.map((item) =>
           item.id === targetId
@@ -183,32 +74,59 @@ function App() {
         const item = items.find((i) => i.id === targetId);
         if (!item) return;
 
-        const prompt = [
-          'Ultra-high-quality ecommerce studio product photo on pure white background,',
-          'no model, no mannequin, no props, centered, evenly lit, shot for a fashion catalog.',
-          `Product: ${item.color} ${item.label}.`,
-          item.description ? `Styling notes: ${item.description}.` : '',
-        ]
-          .filter(Boolean)
-          .join(' ');
-
-        const body = {
-          model: IMAGE_MODEL,
-          prompt,
-          size: '1024x1024',
-          n: 1,
-          quality: 'hd',
-        };
-
-        const data = await callOpenAI('images/generations', body);
-        const url = data?.data?.[0]?.url;
-        if (!url) {
-          throw new Error('Image generation failed. No image URL returned.');
+        if (!imageDataUrl) {
+          throw new Error('Missing original reference photo for this item.');
         }
+
+        const [, base64] = imageDataUrl.split(',');
+        if (!base64) {
+          throw new Error('Could not read the original photo data for image generation.');
+        }
+
+        const resp = await fetch(`${API_BASE}/api/generate`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            itemId: item.id,
+            category: item.category,
+            label: item.label,
+            color: item.color,
+            description: item.description,
+            material: item.material,
+            texture_details: item.texture_details,
+            pattern: item.pattern,
+            hardware_details: item.hardware_details,
+            brand_or_logo: item.brand_or_logo,
+            accessory_type_details: item.accessory_type_details,
+            closure_or_fastening: item.closure_or_fastening,
+            strap_or_band_style: item.strap_or_band_style,
+            finish_and_shine: item.finish_and_shine,
+            boundingBox: item.boundingBox,
+            imageBase64: base64,
+          }),
+        });
+
+        if (!resp.ok) {
+          const data = await resp.json().catch(() => ({}));
+          throw new Error(data.error || `Image generation failed (${resp.status})`);
+        }
+
+        const data = await resp.json();
+        const imageBase64Out = data.imageBase64;
+        if (!imageBase64Out) {
+          throw new Error('Image generation failed. No image was returned by the server.');
+        }
+
+        const imageUrl =
+          imageBase64Out.startsWith('http') || imageBase64Out.startsWith('data:')
+            ? imageBase64Out
+            : `data:image/png;base64,${imageBase64Out}`;
 
         setItems((prev) =>
           prev.map((i) =>
-            i.id === targetId ? { ...i, imageUrl: url, generating: false } : i
+            i.id === targetId ? { ...i, imageUrl, generating: false } : i
           )
         );
       } catch (e) {
@@ -226,8 +144,64 @@ function App() {
         );
       }
     },
-    [apiKeySet, items, callOpenAI]
+    [items, imageDataUrl]
   );
+
+  const detectItems = useCallback(async () => {
+    if (!hasImage || detecting) return;
+
+    setError('');
+    setDetecting(true);
+    setItems([]);
+
+    try {
+      const formData = new FormData();
+      formData.append('image', imageFile);
+
+      const resp = await fetch(`${API_BASE}/api/analyze`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!resp.ok) {
+        const data = await resp.json().catch(() => ({}));
+        throw new Error(data.error || `Analyze failed (${resp.status})`);
+      }
+
+      const data = await resp.json();
+      const rawItems = Array.isArray(data.items) ? data.items : [];
+      if (!rawItems.length) {
+        throw new Error('No wearable items detected in this photo.');
+      }
+
+      const normalized = rawItems.map((item, index) => ({
+        id: item.id || `item-${index + 1}`,
+        label: item.label || 'Unnamed item',
+        category: item.category || 'other',
+        color: item.color || 'unspecified',
+        description: item.description || '',
+        material: item.material || '',
+        texture_details: item.texture_details || '',
+        pattern: item.pattern || '',
+        hardware_details: item.hardware_details || '',
+        brand_or_logo: item.brand_or_logo || '',
+        accessory_type_details: item.accessory_type_details || '',
+        closure_or_fastening: item.closure_or_fastening || '',
+        strap_or_band_style: item.strap_or_band_style || '',
+        finish_and_shine: item.finish_and_shine || '',
+        boundingBox: item.boundingBox || null,
+        imageUrl: null,
+        generating: false,
+        error: '',
+      }));
+
+      setItems(normalized);
+    } catch (e) {
+      setError(e.message || 'Something went wrong while analyzing the photo.');
+    } finally {
+      setDetecting(false);
+    }
+  }, [hasImage, detecting, imageFile]);
 
   const generateImagesForAll = useCallback(() => {
     items.forEach((item) => {
@@ -250,7 +224,7 @@ function App() {
     document.body.removeChild(link);
   }, []);
 
-  const disabledAnalyze = !apiKeySet || !hasImage || detecting;
+  const disabledAnalyze = !hasImage || detecting;
 
   return (
     <div className="app-root">
@@ -264,24 +238,7 @@ function App() {
             </div>
           </div>
 
-          <div className="api-key-group">
-            <label className="field-label" htmlFor="api-key">
-              OpenAI API key
-            </label>
-            <input
-              id="api-key"
-              type="password"
-              className="input api-key-input"
-              placeholder="sk-..."
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-            />
-            {!apiKeySet && (
-              <span className="hint">
-                Your key is only stored in this browser session.
-              </span>
-            )}
-          </div>
+          {/* API key input removed; all OpenAI calls now go through the backend. */}
         </header>
 
         <main className="app-main">
@@ -346,11 +303,6 @@ function App() {
               >
                 {detecting ? 'Analyzing…' : 'Analyze outfit'}
               </button>
-              {!apiKeySet && (
-                <span className="pill pill-warning">
-                  Add your OpenAI key to start
-                </span>
-              )}
             </div>
           </section>
 
@@ -366,12 +318,12 @@ function App() {
                 <span className="panel-count">
                   {items.length} {items.length === 1 ? 'item' : 'items'}
                 </span>
-                <button
-                  type="button"
-                  className="ghost-button"
-                  disabled={!items.length || !apiKeySet}
-                  onClick={generateImagesForAll}
-                >
+              <button
+                type="button"
+                className="ghost-button"
+                disabled={!items.length}
+                onClick={generateImagesForAll}
+              >
                   Generate all images
                 </button>
               </div>
@@ -440,7 +392,7 @@ function App() {
                       <button
                         type="button"
                         className="secondary-button"
-                        disabled={item.generating || !apiKeySet}
+                        disabled={item.generating}
                         onClick={() => generateImageForItem(item.id)}
                       >
                         {item.generating
