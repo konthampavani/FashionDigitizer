@@ -239,6 +239,43 @@ function App() {
           </div>
         </header>
 
+        <section className="hero">
+          <h2 className="hero-title">Free AI Product Photoshoot for Outfits Online</h2>
+          <p className="hero-subtitle">
+            Upload one outfit photo and get professional product shots for every item. AI detects clothing, jewellery, shoes, bags and accessories, then generates studio-style images—no photographer needed. Try it free.
+          </p>
+          <p className="hero-cta">
+            <strong>Get started:</strong> Upload your outfit photo below, then click &quot;Analyze outfit&quot; to detect items and &quot;Generate image&quot; on each card to create product shots.
+          </p>
+        </section>
+
+        <section className="how-it-works" aria-labelledby="how-it-works-heading">
+          <h2 id="how-it-works-heading" className="how-it-works-title">How to Create AI Product Shots from an Outfit Photo</h2>
+          <ol className="how-it-works-steps">
+            <li className="how-it-works-step">
+              <span className="how-it-works-num">1</span>
+              <div>
+                <h3>Upload your outfit photo</h3>
+                <p>Choose a well-lit photo showing the full outfit (full-body or half-body). JPG or PNG, up to a few MB.</p>
+              </div>
+            </li>
+            <li className="how-it-works-step">
+              <span className="how-it-works-num">2</span>
+              <div>
+                <h3>Analyze and detect items</h3>
+                <p>Click &quot;Analyze outfit.&quot; AI detects each wearable item—tops, dresses, jewellery, shoes, bags—and lists them as product cards.</p>
+              </div>
+            </li>
+            <li className="how-it-works-step">
+              <span className="how-it-works-num">3</span>
+              <div>
+                <h3>Generate and download</h3>
+                <p>Click &quot;Generate image&quot; on any item to create a studio product shot. Download each image for your e-commerce or catalog.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
         <main className="app-main">
           <section className="panel panel-upload">
             <div className="panel-header">
@@ -309,7 +346,7 @@ function App() {
               <div>
                 <h2 className="panel-title">2 · Digitized products</h2>
                 <p className="panel-subtitle">
-                  Studio-style shots generated with GPT‑4o vision + DALL·E 3.
+                  Studio-style product shots generated with AI vision and image generation.
                 </p>
               </div>
               <div className="panel-header-actions">
@@ -428,8 +465,26 @@ function App() {
           </section>
         </main>
 
+        <section className="benefits" aria-labelledby="benefits-heading">
+          <h2 id="benefits-heading" className="benefits-title">AI Product Photography: Fast, Free, No Photographer Needed</h2>
+          <div className="benefits-grid">
+            <div className="benefit-block">
+              <h3>One outfit photo → many product shots</h3>
+              <p>Upload a single photo of someone wearing an outfit. The AI detects every item and generates separate studio-style product images for each—clothing, jewellery, shoes, bags. Perfect for turning lookbook or styling photos into e-commerce product shots.</p>
+            </div>
+            <div className="benefit-block">
+              <h3>No photographer or studio required</h3>
+              <p>Create product photos without hiring a photographer or booking a studio. Use any well-lit outfit photo; the AI handles detection and background. Get professional-looking product shots for your online store or catalog in minutes.</p>
+            </div>
+            <div className="benefit-block">
+              <h3>E-commerce ready product images</h3>
+              <p>Generated images are clean studio shots on white background, suitable for product listings, fashion e-commerce, and catalogs. Download each image and use it for your store, social media, or lookbooks.</p>
+            </div>
+          </div>
+        </section>
+
         <footer className="app-footer">
-          <span>Free AI outfit-to-product tool. Runs in your browser.</span>
+          <span>Free AI product photoshoot tool. Runs in your browser.</span>
           <span className="dot" />
           <span>Powered by OpenAI.</span>
           <span className="dot" />
@@ -437,19 +492,39 @@ function App() {
         </footer>
 
         <section className="seo-faq" aria-label="Frequently asked questions">
-          <h2 className="seo-faq-title">Fashion Digitizer – FAQ</h2>
+          <h2 className="seo-faq-title">Frequently Asked Questions – AI Product Photoshoot &amp; Fashion Digitizer</h2>
           <div className="seo-faq-list">
             <div className="seo-faq-item">
               <h3>What is Fashion Digitizer?</h3>
               <p>Fashion Digitizer is a free AI tool that turns one outfit photo into multiple professional product shots. Upload a photo; the app detects each item (clothing, jewellery, shoes, bags) and generates studio-style images for e-commerce and catalogs.</p>
             </div>
             <div className="seo-faq-item">
+              <h3>How can I do a product photo shoot without a photographer?</h3>
+              <p>You can create product photos without a photographer using Fashion Digitizer. Upload a photo of an outfit, click Analyze outfit to detect each item, then click Generate image on each card. The AI produces studio-style product shots you can download—no studio or photographer needed.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>Can I use AI for product photos?</h3>
+              <p>Yes. Fashion Digitizer uses AI to detect clothing, jewellery, shoes, and accessories from one outfit photo and to generate separate product shots for each item. The result is professional-looking product images suitable for e-commerce.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>How do I get product photos for eCommerce?</h3>
+              <p>Upload an outfit or product photo to Fashion Digitizer, analyze it to detect items, then generate a product shot for each. Download the images and use them in your online store. The tool creates clean, studio-style images on white background.</p>
+            </div>
+            <div className="seo-faq-item">
               <h3>How do I turn an outfit photo into product shots?</h3>
-              <p>Upload a full-body or half-body outfit photo, click Analyze outfit, then Generate image on each detected item. You get downloadable product shots for every piece.</p>
+              <p>Upload a full-body or half-body outfit photo, click Analyze outfit, then Generate image on each detected item. You get downloadable product shots for every piece—tops, dresses, jewellery, shoes, bags.</p>
             </div>
             <div className="seo-faq-item">
               <h3>Is Fashion Digitizer free?</h3>
-              <p>Yes. Fashion Digitizer is a free web app. Upload a photo and the AI generates product-style images for each detected item.</p>
+              <p>Yes. Fashion Digitizer is a free web app. Upload a photo and the AI generates product-style images for each detected item. No subscription required.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>What is the best AI for product photography from outfit photos?</h3>
+              <p>Fashion Digitizer is built for turning outfit photos into product shots. It uses AI vision to detect each item and AI image generation to create studio product photos—ideal for fashion, jewellery, shoes, and accessories.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>How does AI help with product photography?</h3>
+              <p>AI detects each wearable item in your photo and generates a separate product image for each, with consistent studio lighting and white background. That lets you get many product shots from one outfit photo without a photoshoot.</p>
             </div>
           </div>
         </section>
