@@ -233,12 +233,10 @@ function App() {
           <div className="brand">
             <div className="brand-mark" />
             <div className="brand-text">
-              <span className="brand-title">Fashion Digitizer</span>
-              <span className="brand-subtitle">Turn outfits into products</span>
+              <h1 className="brand-title">Fashion Digitizer</h1>
+              <p className="brand-subtitle">Turn outfit photos into product shots—free AI fashion digitization for clothing, jewellery, shoes &amp; accessories.</p>
             </div>
           </div>
-
-          {/* API key input removed; all OpenAI calls now go through the backend. */}
         </header>
 
         <main className="app-main">
@@ -431,10 +429,30 @@ function App() {
         </main>
 
         <footer className="app-footer">
-          <span>Runs fully in your browser.</span>
+          <span>Free AI outfit-to-product tool. Runs in your browser.</span>
           <span className="dot" />
           <span>Powered by OpenAI.</span>
+          <span className="dot" />
+          <span>Fashion digitizer for e-commerce product photography.</span>
         </footer>
+
+        <section className="seo-faq" aria-label="Frequently asked questions">
+          <h2 className="seo-faq-title">Fashion Digitizer – FAQ</h2>
+          <div className="seo-faq-list">
+            <div className="seo-faq-item">
+              <h3>What is Fashion Digitizer?</h3>
+              <p>Fashion Digitizer is a free AI tool that turns one outfit photo into multiple professional product shots. Upload a photo; the app detects each item (clothing, jewellery, shoes, bags) and generates studio-style images for e-commerce and catalogs.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>How do I turn an outfit photo into product shots?</h3>
+              <p>Upload a full-body or half-body outfit photo, click Analyze outfit, then Generate image on each detected item. You get downloadable product shots for every piece.</p>
+            </div>
+            <div className="seo-faq-item">
+              <h3>Is Fashion Digitizer free?</h3>
+              <p>Yes. Fashion Digitizer is a free web app. Upload a photo and the AI generates product-style images for each detected item.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

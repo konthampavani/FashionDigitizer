@@ -4,40 +4,101 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="theme-color" content="#0f172a" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <!-- Primary SEO – optimized for search snippets and rankings -->
+    <title>Fashion Digitizer – Free AI Outfit to Product Shot Tool | Clothing, Jewellery, Shoes</title>
+    <meta name="description" content="Free AI fashion digitizer: upload an outfit photo and get professional product shots for every item. Detects clothing, jewellery, shoes, bags & accessories. Turn outfit photos into e‑commerce product images in one click." />
+    <meta name="keywords" content="fashion digitizer, outfit to product photo, AI fashion tool, clothing product photography, jewellery product shot, shoe product image, bag product photo, outfit photo to catalog, fashion e-commerce images, AI outfit analyzer, free fashion digitization, turn outfit into product shots, wardrobe to product images" />
+    <meta name="author" content="Fashion Digitizer" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://fashiondigitiser.netlify.app/" />
+
+    <!-- Open Graph – Facebook, LinkedIn, Pinterest, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fashiondigitiser.netlify.app/" />
+    <meta property="og:title" content="Fashion Digitizer – Free AI Tool to Turn Outfit Photos Into Product Shots" />
+    <meta property="og:description" content="Upload an outfit photo. AI detects every item—clothing, jewellery, shoes, bags—and generates studio product shots. Free fashion digitization for e-commerce and catalogs." />
+    <meta property="og:image" content="https://fashiondigitiser.netlify.app/logo512.png" />
+    <meta property="og:image:secure_url" content="https://fashiondigitiser.netlify.app/logo512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Fashion Digitizer – Turn outfit photos into product shots with AI" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Fashion Digitizer" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://fashiondigitiser.netlify.app/" />
+    <meta name="twitter:title" content="Fashion Digitizer – Free AI Outfit to Product Shot Tool" />
+    <meta name="twitter:description" content="Upload an outfit photo. Get AI product shots for every item—clothing, jewellery, shoes, bags. Free fashion digitization for e-commerce." />
+    <meta name="twitter:image" content="https://fashiondigitiser.netlify.app/logo512.png" />
+    <meta name="twitter:image:alt" content="Fashion Digitizer – Turn outfit photos into product shots with AI" />
+
+    <!-- Structured Data (JSON-LD) – helps Google show rich results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://fashiondigitiser.netlify.app/#webapp",
+          "name": "Fashion Digitizer",
+          "description": "Free AI-powered tool that turns outfit photos into professional product shots. Upload a photo of an outfit; the app detects each item (clothing, jewellery, shoes, bags, accessories) and generates studio-style product images for e-commerce and catalogs.",
+          "url": "https://fashiondigitiser.netlify.app/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Any",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://fashiondigitiser.netlify.app/#website",
+          "url": "https://fashiondigitiser.netlify.app/",
+          "name": "Fashion Digitizer",
+          "description": "Free AI fashion digitizer: turn outfit photos into product shots for clothing, jewellery, shoes, and accessories."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Fashion Digitizer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fashion Digitizer is a free AI tool that turns a single outfit photo into multiple professional product shots. You upload a photo of someone wearing clothes, jewellery, shoes, or accessories; the app detects each item and generates studio-style product images suitable for e-commerce and catalogs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I turn an outfit photo into product shots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload a full-body or half-body outfit photo, click Analyze outfit, then click Generate image on each detected item. The AI creates studio product shots for clothing, jewellery, shoes, bags, and accessories that you can download."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Fashion Digitizer free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Fashion Digitizer is a free web app. You upload a photo, and the AI detects items and generates product-style images for each one."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Fashion Digitizer needs JavaScript to run. Enable it to turn outfit photos into product shots.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

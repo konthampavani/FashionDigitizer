@@ -1,3 +1,6 @@
-# https://www.robotstxt.org/robotstxt.html
+# Allow all crawlers
 User-agent: *
-Disallow:
+Allow: /
+
+# Sitemap (update the host to your live URL after deployment)
+Sitemap: https://fashiondigitiser.netlify.app/sitemap.xml

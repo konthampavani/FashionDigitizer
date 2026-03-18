@@ -1,3 +1,26 @@
+# Fashion Digitizer
+
+Turn outfit photos into product shots. Upload a photo, detect clothing/jewellery/shoes/accessories, and generate studio-style product images per item.
+
+## SEO (search visibility)
+
+The app includes:
+
+- **Meta tags**: title, description, keywords, robots, canonical URL
+- **Open Graph**: for Facebook, LinkedIn, etc.
+- **Twitter Card**: for Twitter link previews
+- **`robots.txt`** and **`sitemap.xml`** in `public/`
+
+**After you deploy** (e.g. to Netlify), replace `https://your-site.netlify.app` with your real site URL in:
+
+- `public/index.html` (canonical, `og:url`, `og:image`, `twitter:url`, `twitter:image`)
+- `public/robots.txt` (Sitemap line)
+- `public/sitemap.xml` (`<loc>`)
+
+Then submit your sitemap in [Google Search Console](https://search.google.com/search-console) and optionally [Bing Webmaster Tools](https://www.bing.com/webmasters) to speed up indexing.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
